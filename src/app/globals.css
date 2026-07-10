@@ -1,0 +1,324 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* ============================================================
+   JARVIS-INSPIRED DARK FUTURISTIC THEME (default)
+   ============================================================ */
+:root {
+  --radius: 0.875rem;
+
+  /* Background layers - deep space blue-black */
+  --background: #050816;
+  --foreground: #e6edf7;
+
+  /* Card surfaces - elevated glass panels */
+  --card: #0a1023;
+  --card-foreground: #e6edf7;
+  --popover: #0c1327;
+  --popover-foreground: #e6edf7;
+
+  /* Primary - electric blue/cyan */
+  --primary: #00d4ff;
+  --primary-foreground: #050816;
+
+  /* Secondary - soft purple */
+  --secondary: #1a1f3a;
+  --secondary-foreground: #c7d2fe;
+
+  /* Muted - subtle greys */
+  --muted: #0f1530;
+  --muted-foreground: #8b95b8;
+
+  /* Accent - cyan glow */
+  --accent: #1a2348;
+  --accent-foreground: #00d4ff;
+
+  /* Destructive - alert red */
+  --destructive: #ff4d6d;
+
+  /* Borders & inputs - thin and subtle */
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.08);
+  --ring: #00d4ff;
+
+  /* Chart palette - neon spectrum */
+  --chart-1: #00d4ff; /* cyan */
+  --chart-2: #a855f7; /* purple */
+  --chart-3: #10b981; /* emerald */
+  --chart-4: #f59e0b; /* amber */
+  --chart-5: #ff4d6d; /* red */
+
+  /* Sidebar - darker navy */
+  --sidebar: #070b1c;
+  --sidebar-foreground: #c7d2fe;
+  --sidebar-primary: #00d4ff;
+  --sidebar-primary-foreground: #050816;
+  --sidebar-accent: #1a2348;
+  --sidebar-accent-foreground: #00d4ff;
+  --sidebar-border: rgba(255, 255, 255, 0.06);
+  --sidebar-ring: #00d4ff;
+
+  /* Custom semantic colors */
+  --glow-blue: rgba(0, 212, 255, 0.5);
+  --glow-purple: rgba(168, 85, 247, 0.5);
+  --glass-bg: rgba(10, 16, 35, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --grid-line: rgba(0, 212, 255, 0.06);
+}
+
+.dark {
+  --background: #050816;
+  --foreground: #e6edf7;
+  --card: #0a1023;
+  --card-foreground: #e6edf7;
+  --popover: #0c1327;
+  --popover-foreground: #e6edf7;
+  --primary: #00d4ff;
+  --primary-foreground: #050816;
+  --secondary: #1a1f3a;
+  --secondary-foreground: #c7d2fe;
+  --muted: #0f1530;
+  --muted-foreground: #8b95b8;
+  --accent: #1a2348;
+  --accent-foreground: #00d4ff;
+  --destructive: #ff4d6d;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.08);
+  --ring: #00d4ff;
+  --chart-1: #00d4ff;
+  --chart-2: #a855f7;
+  --chart-3: #10b981;
+  --chart-4: #f59e0b;
+  --chart-5: #ff4d6d;
+  --sidebar: #070b1c;
+  --sidebar-foreground: #c7d2fe;
+  --sidebar-primary: #00d4ff;
+  --sidebar-primary-foreground: #050816;
+  --sidebar-accent: #1a2348;
+  --sidebar-accent-foreground: #00d4ff;
+  --sidebar-border: rgba(255, 255, 255, 0.06);
+  --sidebar-ring: #00d4ff;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html, body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* Custom scrollbar - thin & neon */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.02);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(0, 212, 255, 0.3), rgba(168, 85, 247, 0.3));
+    border-radius: 8px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, rgba(0, 212, 255, 0.5), rgba(168, 85, 247, 0.5));
+  }
+
+  /* Selection */
+  ::selection {
+    background: rgba(0, 212, 255, 0.25);
+    color: #fff;
+  }
+}
+
+/* ============================================================
+   GLASSMORPHISM UTILITIES
+   ============================================================ */
+@layer utilities {
+  .glass {
+    background: rgba(10, 16, 35, 0.6);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .glass-strong {
+    background: rgba(10, 16, 35, 0.85);
+    backdrop-filter: blur(24px) saturate(200%);
+    -webkit-backdrop-filter: blur(24px) saturate(200%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .glass-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .glow-blue {
+    box-shadow: 0 0 24px rgba(0, 212, 255, 0.25), 0 0 1px rgba(0, 212, 255, 0.4);
+  }
+  .glow-purple {
+    box-shadow: 0 0 24px rgba(168, 85, 247, 0.25), 0 0 1px rgba(168, 85, 247, 0.4);
+  }
+  .glow-text {
+    text-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+  }
+  .gradient-text {
+    background: linear-gradient(135deg, #00d4ff 0%, #a855f7 50%, #00d4ff 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradient-shift 6s linear infinite;
+  }
+  .gradient-text-cyan {
+    background: linear-gradient(135deg, #00d4ff 0%, #38bdf8 50%, #00d4ff 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(0, 212, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 212, 255, 0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .radial-fade {
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+    mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 212, 255, 0.3) transparent;
+  }
+}
+
+/* ============================================================
+   KEYFRAME ANIMATIONS
+   ============================================================ */
+@keyframes gradient-shift {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  33% { transform: translateY(-20px) translateX(10px); }
+  66% { transform: translateY(10px) translateX(-15px); }
+}
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes scan-line {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+@keyframes border-flow {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes orbit {
+  0% { transform: rotate(0deg) translateX(100px) rotate(0deg); }
+  100% { transform: rotate(360deg) translateX(100px) rotate(-360deg); }
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-float-slow { animation: float-slow 12s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+.animate-spin-slow { animation: spin-slow 20s linear infinite; }
+.animate-fade-in-up { animation: fade-in-up 0.6s ease-out forwards; }
+
+/* Shimmer skeleton loader */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.02) 0%,
+    rgba(255, 255, 255, 0.06) 50%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s infinite;
+}
+
+/* Magnetic / hover lift utility */
+.hover-lift {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-2px);
+}
+
+/* Premium focus ring */
+.focus-ring:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--ring);
+}
+
+/* Risk badge variants */
+.risk-low { background: rgba(16, 185, 129, 0.12); color: #34d399; border-color: rgba(16, 185, 129, 0.3); }
+.risk-medium { background: rgba(245, 158, 11, 0.12); color: #fbbf24; border-color: rgba(245, 158, 11, 0.3); }
+.risk-high { background: rgba(251, 113, 133, 0.12); color: #fb7185; border-color: rgba(251, 113, 133, 0.3); }
+.risk-critical { background: rgba(255, 77, 109, 0.15); color: #ff4d6d; border-color: rgba(255, 77, 109, 0.4); }
+
+/* No legal advice banner */
+.no-legal {
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.08), rgba(245, 158, 11, 0.04));
+  border: 1px solid rgba(245, 158, 11, 0.2);
+}

@@ -1,0 +1,141 @@
+// Contract Obligation Reminder System - Database Schema
+// Enterprise-grade data model for AI-powered contract management
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String        @id @default(cuid())
+  email         String        @unique
+  name          String?
+  passwordHash  String
+  role          String        @default("user") // user | admin
+  avatarUrl     String?
+  company       String?
+  jobTitle      String?
+  preferences   String?       // JSON string of UI prefs (theme, density, etc.)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  contracts     Contract[]
+  notifications Notification[]
+  aiLogs        AiLog[]
+}
+
+model Contract {
+  id              String        @id @default(cuid())
+  userId          String
+  user            User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title           String
+  contractType    String?       // NDA | MSA | SOW | Employment | Lease | License | Vendor | Partnership
+  fileName        String
+  fileSize        Int           @default(0)
+  mimeType        String        @default("application/pdf")
+  rawText         String        @default("")
+  status          String        @default("active") // active | expiring | expired | draft | archived
+  riskLevel       String        @default("medium") // low | medium | high | critical
+  riskScore       Int           @default(50)       // 0-100
+  aiSummary       String        @default("")
+  // Key dates
+  effectiveDate   DateTime?
+  expiryDate      DateTime?
+  renewalDate     DateTime?
+  noticePeriodDays Int?
+  // Extracted parties stored as JSON string
+  partiesJson     String        @default("[]")
+  // Important clauses stored as JSON string
+  clausesJson     String        @default("[]")
+  // Penalty / insurance / compliance info
+  penaltyInfo     String?
+  insuranceReq    String?
+  complianceReq   String?
+  // Computed flags
+  renewalType     String?       // auto | manual | none
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  obligations     Obligation[]
+  reminders       Reminder[]
+  notifications   Notification[]
+  aiLogs          AiLog[]
+}
+
+model Obligation {
+  id              String        @id @default(cuid())
+  contractId      String
+  contract        Contract      @relation(fields: [contractId], references: [id], onDelete: Cascade)
+  title           String
+  description     String        @default("")
+  type            String        @default("general") // payment | delivery | notice | compliance | continuous | event | renewal | termination
+  responsibleParty String?
+  dueDate         DateTime?
+  reminderDate    DateTime?
+  priority        String        @default("medium") // low | medium | high | critical
+  status          String        @default("pending") // pending | in-progress | completed | overdue
+  penalty         String?
+  isContinuous    Boolean       @default(false)
+  triggerEvent    String?
+  metadataJson    String        @default("{}")
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  reminders       Reminder[]
+}
+
+model Reminder {
+  id            String        @id @default(cuid())
+  contractId    String
+  contract      Contract      @relation(fields: [contractId], references: [id], onDelete: Cascade)
+  obligationId  String?
+  obligation    Obligation?   @relation(fields: [obligationId], references: [id], onDelete: Cascade)
+  title         String
+  message       String        @default("")
+  dueDate       DateTime
+  offsetDays    Int           @default(0)  // days before dueDate
+  status        String        @default("scheduled") // scheduled | sent | dismissed | snoozed
+  channel       String        @default("in-app") // in-app | email | both
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+}
+
+model Notification {
+  id          String    @id @default(cuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  contractId  String?
+  contract    Contract? @relation(fields: [contractId], references: [id], onDelete: Cascade)
+  title       String
+  message     String
+  type        String    @default("info") // info | warning | success | error | reminder
+  isRead      Boolean   @default(false)
+  actionUrl   String?
+  createdAt   DateTime  @default(now())
+}
+
+model AiLog {
+  id          String    @id @default(cuid())
+  userId      String?
+  user        User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  contractId  String?
+  contract    Contract? @relation(fields: [contractId], references: [id], onDelete: Cascade)
+  action      String    // extract | summarize | risk_score | answer_question
+  inputPreview String?  // truncated input
+  outputJson  String    // structured output
+  modelUsed   String    @default("glm-4.6")
+  tokensUsed  Int       @default(0)
+  durationMs  Int       @default(0)
+  success     Boolean   @default(true)
+  error       String?
+  createdAt   DateTime  @default(now())
+}
+
+model AnalyticsEvent {
+  id          String    @id @default(cuid())
+  userId      String?
+  eventType   String    // upload | analysis | reminder_sent | obligation_completed
+  metadataJson String   @default("{}")
+  createdAt   DateTime  @default(now())
+}
